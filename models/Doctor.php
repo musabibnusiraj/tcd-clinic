@@ -11,7 +11,6 @@ class Doctor extends BaseModel
     public $name;
     public $about;
     public $photo;
-    public $is_active;
     public $user_id;
 
     protected function getTableName()
@@ -28,7 +27,6 @@ class Doctor extends BaseModel
                 ':name'      => $this->name,
                 ':about'     => $this->about,
                 ':photo'     => $this->photo,
-                ':is_active' => $this->is_active,
                 ':user_id'   => $this->user_id,
             ]
         );
@@ -45,7 +43,6 @@ class Doctor extends BaseModel
                 ':name'      => $this->name,
                 ':about'     => $this->about,
                 ':photo'     => $this->photo,
-                ':is_active' => $this->is_active,
                 ':user_id'   => $this->user_id,
                 ':id'        => $this->id,
             ]
@@ -64,7 +61,6 @@ class Doctor extends BaseModel
         $doctor->about = $about;
         $doctor->user_id = $userId;
         $doctor->photo = $photo;
-        $doctor->is_active = $isActive;
 
         return $doctor->save();
     }
@@ -84,7 +80,7 @@ class Doctor extends BaseModel
 
         // Load the current row first so the fields we do not change stay the same
         $doctor = new Doctor();
-        $doctor->fill($existing, ['id', 'name', 'about', 'photo', 'is_active', 'user_id']);
+        $doctor->fill($existing, ['id', 'name', 'about', 'photo',  'user_id']);
 
         $doctor->name = $name;
         $doctor->about = $about;
